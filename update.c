@@ -115,7 +115,8 @@ const char* TriggerRandomEvent(float *gravity, float *moveSpeed)
 int main(void)
 {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Skybound");
-    Image icon = LoadImage("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/icon.png");
+    Image icon = LoadImage("assets/icon.png");
+    ImageResize(&icon, 64, 64);
     SetWindowIcon(icon);
     UnloadImage(icon);
 
@@ -124,11 +125,11 @@ int main(void)
     SetTargetFPS(60);
 
     // --- Textures ---
-    Texture2D menuBackground = LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/menubglast.png");
-    Texture2D settingsBackground = LoadTexture("assets/settings_bg.jpg");
-    Texture2D pauseBackground = LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/menubglast.png");
-    Texture2D ingameBackground = LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/ingamebg.png");
-    Texture2D platformTexture = LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/platform.png");
+    Texture2D menuBackground = LoadTexture("assets/menubglast.png");
+    Texture2D settingsBackground = LoadTexture("assets/menubglast.png");
+    Texture2D pauseBackground = LoadTexture("assets/menubglast.png");
+    Texture2D ingameBackground = LoadTexture("assets/ingamebg.png");
+    Texture2D platformTexture = LoadTexture("assets/platform.png");
 
     // ---------------- Variables ----------------
     Camera2D camera = {0};
@@ -144,21 +145,21 @@ int main(void)
 
     // 🔹 Load animation frames (arrays need to have scope within main so we can unload later)
     Texture2D idleFrames[2] = {
-        LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/character/idle1.png"),
-        LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/character/idle2.png")
+        LoadTexture("assets/character/idle1.png"),
+        LoadTexture("assets/character/idle2.png")
     };
     Texture2D fallFrames[3] = {
-        LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/character/fall1.png"),
-        LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/character/fall2.png"),
-        LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/character/fall3.png")
+        LoadTexture("assets/character/fall1.png"),
+        LoadTexture("assets/character/fall2.png"),
+        LoadTexture("assets/character/fall3.png")
     };
     Texture2D chargeFrames[3] = {
-        LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/character/charge1.png"),
-        LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/character/charge2.png"),
-        LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/character/charge3.png")
+        LoadTexture("assets/character/charge1.png"),
+        LoadTexture("assets/character/charge2.png"),
+        LoadTexture("assets/character/charge3.png")
     };
     Texture2D jumpFrames[1] = {
-        LoadTexture("C:/raylib/raylib/projects/VSCode/JAZZPHER/raylib_project/raylib_project/GAME_DEV/assets/character/jump.png")
+        LoadTexture("assets/character/jump.png")
     };
 
     // Assign to player animations (point to the arrays above)
